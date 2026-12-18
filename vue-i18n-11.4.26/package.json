@@ -1,0 +1,24 @@
+{
+  "name": "kensho-vue-i18n-11.4.26",
+  "private": true,
+  "type": "module",
+  "description": "vue-i18n 11.4.25 と 11.4.26 で、escapeParameter のサニタイズ結果を比べる (GHSA-c5hr-7299-fgvf)",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "compare": "node scripts/compare.ts",
+    "test": "vitest run",
+    "serve": "node scripts/serve.ts",
+    "shots": "playwright test"
+  },
+  "dependencies": {
+    "vue": "3.5.47",
+    "vue-i18n-before": "npm:vue-i18n@11.4.25",
+    "vue-i18n-after": "npm:vue-i18n@11.4.26"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "vitest": "5.1.1"
+  }
+}

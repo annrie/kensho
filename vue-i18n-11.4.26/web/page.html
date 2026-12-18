@@ -1,0 +1,89 @@
+<!doctype html>
+<!--
+  片方の版の vue-i18n で、翻訳文を v-html に描く。
+  page.html?side=before&case=attack のように、版(side)とケース(case)をクエリーで選ぶ。
+  onerror が動くと body に data-fired が付き、赤い帯が出る。
+  画像の読み込み(失敗)が済んだら body に data-ready を付ける(Playwright はこれを待つ)。
+-->
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>vue-i18n</title>
+  <style>
+    body { font: 14px/1.6 system-ui, sans-serif; margin: 0; padding: 12px 16px; color: #1f2328; background: #fff; }
+    h1 { font-size: 16px; margin: 0 0 8px; }
+    .status { padding: 6px 10px; border-radius: 4px; font-weight: 600; margin-bottom: 10px; }
+    .status.safe { background: #dafbe1; color: #116329; }
+    .status.fired { background: #ffebe9; color: #a40e26; display: none; }
+    body[data-fired] .status.safe { display: none; }
+    body[data-fired] .status.fired { display: block; }
+    h2 { font-size: 12px; color: #59636e; margin: 12px 0 4px; font-weight: 600; }
+    .rendered { border: 1px dashed #d1d9e0; padding: 8px; min-height: 2em; }
+    pre { white-space: pre-wrap; word-break: break-all; background: #f6f8fa; padding: 8px; margin: 0; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1 id="title">読み込み中</h1>
+  <div class="status safe">onerror は動いていない</div>
+  <div class="status fired">onerror が動いた(翻訳文のスクリプトが実行された)</div>
+  <h2>v-html で描いた結果</h2>
+  <div id="app"></div>
+  <h2>t() が返した文字列(サニタイズ後)</h2>
+  <pre id="output"></pre>
+  <script>
+    const params = new URLSearchParams(location.search)
+    const side = params.get('side') === 'after' ? 'after' : 'before'
+    const caseId = params.get('case') || 'attack'
+
+    function loadScript(src) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement('script')
+        s.src = src
+        s.onload = resolve
+        s.onerror = () => reject(new Error(`読み込めない: ${src}`))
+        document.head.append(s)
+      })
+    }
+
+    // 描いた中の <img> が読み込み(ここでは失敗)を終えるまで待つ。
+    // onerror の属性ハンドラーは error イベントの配信時に動くので、そのあとで ready にする。
+    function settleImages(root) {
+      const imgs = [...root.querySelectorAll('img')]
+      return Promise.all(imgs.map((img) => img.complete
+        ? Promise.resolve()
+        : new Promise((r) => { img.addEventListener('load', r, { once: true }); img.addEventListener('error', r, { once: true }) })))
+    }
+
+    async function main() {
+      await loadScript('/vendor/vue.global.js')
+      await loadScript(`/vendor/${side}/vue-i18n.global.js`)
+      const cases = await (await fetch('/cases.json')).json()
+      const c = cases.find((x) => x.id === caseId)
+      if (!c) throw new Error(`ケースが無い: ${caseId}`)
+
+      document.getElementById('title').textContent = `${side}: vue-i18n ${VueI18n.VERSION}`
+      const i18n = VueI18n.createI18n({
+        legacy: false,
+        locale: 'en',
+        escapeParameter: true,
+        messages: { en: { m: c.message } },
+      })
+      document.getElementById('output').textContent = i18n.global.t('m')
+
+      // 読者のコードと同じく、テンプレートの v-html で描く
+      Vue.createApp({ template: `<div class="rendered" v-html="$t('m')"></div>` }).use(i18n).mount('#app')
+
+      await Vue.nextTick()
+      await settleImages(document.getElementById('app'))
+      await new Promise((r) => setTimeout(r, 50))
+      document.body.dataset.ready = '1'
+    }
+
+    main().catch((err) => {
+      document.getElementById('title').textContent = `エラー: ${err.message}`
+      document.body.dataset.error = err.message
+      console.error(err)
+    })
+  </script>
+</body>
+</html>

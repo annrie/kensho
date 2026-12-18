@@ -1,0 +1,22 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`attack > 出力がスナップショットと一致する 1`] = `
+{
+  "after": "<math>&lt;annotation-xml encoding="text&sol;html"><style>a</style><!--</style><img src=x onerror=document.body.dataset.fired=1>--></math>",
+  "before": "<math><annotation-xml encoding="text&sol;html"><style/>a<!--</style><img src=x onerror=document.body.dataset.fired=1>--></annotation-xml></math>",
+}
+`;
+
+exports[`control-literal > 出力がスナップショットと一致する 1`] = `
+{
+  "after": "<math><annotation-xml encoding="text/html"><style>a</style><!--</style><img src=x onerror=document.body.dataset.fired=1>--></annotation-xml></math>",
+  "before": "<math><annotation-xml encoding="text/html"><style/>a</style><!--</style><img src=x onerror=document.body.dataset.fired=1>--></annotation-xml></math>",
+}
+`;
+
+exports[`well-formed > 出力がスナップショットと一致する 1`] = `
+{
+  "after": "ようこそ、<strong>ゲスト</strong>さん。<a href="/guide">使い方</a>をご覧ください。",
+  "before": "ようこそ、<strong>ゲスト</strong>さん。<a href="/guide">使い方</a>をご覧ください。",
+}
+`;
