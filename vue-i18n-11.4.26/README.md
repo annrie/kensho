@@ -19,7 +19,7 @@
 
 npm の別名で 2 つの版を 1 つの `package.json` に並べているので、1 回の install で両方が入る。pnpm 11 は既定で、公開から 1 日(`minimumReleaseAge` の既定値 1440 分)たっていない版を入れようとすると、`pnpm-workspace.yaml` に例外を自動で足す。検証では例外を足さず、1 日以上前の版に固定する。
 
-**動かした環境**: Node 22.23.2、pnpm 11.28.5。スクリプトは `.ts` を `node` で直接動かすので、型の除去が既定で有効な Node 22.18 以降が要る(`engines` に記載)。`npm install` と `npm run compare`・`npx vitest run` でも同じ結果になることを確かめた。型チェック(tsc)は入れていないので、走らせていない。
+**動かした環境**: Node 22.23.2、pnpm 11.28.5。スクリプトは `.ts` を `node` で直接動かすので、型の除去が既定で有効な Node 22.18 以降が要る(`engines` に記載)。手元の npm 12.2.1 でも、`npm install` と `npm run compare`・`npx vitest run` で同じ結果になることを確かめた(npm 10.8.2 では install が落ちる。下の「StackBlitz について」)。型チェック(tsc)は入れていないので、走らせていない。
 
 ## 使い方
 
@@ -53,7 +53,11 @@ pnpm serve            # 手で見るとき。http://127.0.0.1:4178/?case=attack
 
 ## StackBlitz について
 
-`pnpm compare` と `pnpm test` は Node だけで動くので、StackBlitz でも動く見込み。ただし、まだ試していない。`pnpm compare` と `pnpm serve` は `.ts` を `node` で直接動かすので、StackBlitz の Node が 22.18 より古いと動かない。`pnpm test` は Vitest が `.ts` を変換するので、この条件を受けない。StackBlitz で開くには、このディレクトリを公開の GitHub リポジトリに置く必要がある。Playwright(`pnpm shots`)は StackBlitz では動かない。
+[StackBlitz で開く](https://stackblitz.com/~/github.com/annrie/kensho?startScript=vue-i18n-11.4.26&file=vue-i18n-11.4.26/fixture/cases.ts)と、`pnpm install`・`pnpm compare`・`pnpm test` が順に走る(2026-12-19 に確認。StackBlitz の Node は v24.22.2、pnpm は 8.15.6)。
+
+- StackBlitz の npm(10.8.2)では `npm install` が `Cannot read properties of null (reading 'edgesOut')` で落ちる。npm の別名で入れた 2 つの版の解決で失敗しているとみられる。StackBlitz では pnpm を使う。
+- `fixture/cases.ts` に翻訳文を足して、ターミナルで `pnpm compare` を打てば、その場で比べられる。
+- Playwright(`pnpm shots`)は StackBlitz では動かない。ブラウザで確かめるのは手元で。
 
 ---
 
@@ -78,7 +82,7 @@ With `escapeParameter: true`, some translations rendered with `v-html` got past 
 
 Both versions sit in one `package.json` as npm aliases, so a single install gets both. By default, pnpm 11 adds an exception to `pnpm-workspace.yaml` when you install a version published less than a day ago (`minimumReleaseAge` defaults to 1440 minutes). Here no exception is added; every version is at least a day old.
 
-**Tested with**: Node 22.23.2 and pnpm 11.28.5. The scripts run `.ts` files directly with `node`, which needs Node 22.18 or later, where type stripping is on by default (see `engines`). `npm install` with `npm run compare` and `npx vitest run` gave the same results. There is no type check (tsc), so none was run.
+**Tested with**: Node 22.23.2 and pnpm 11.28.5. The scripts run `.ts` files directly with `node`, which needs Node 22.18 or later, where type stripping is on by default (see `engines`). With the local npm 12.2.1, `npm install` with `npm run compare` and `npx vitest run` gave the same results (with npm 10.8.2 the install fails; see "About StackBlitz" below). There is no type check (tsc), so none was run.
 
 ## Usage
 
@@ -112,4 +116,8 @@ The `onerror` body is `document.body.dataset.fired=1`, not `alert()`, because di
 
 ## About StackBlitz
 
-`pnpm compare` and `pnpm test` need only Node, so they should run on StackBlitz, but this has not been tried yet. `pnpm compare` and `pnpm serve` run `.ts` directly with `node`, so they fail if the Node on StackBlitz is older than 22.18. `pnpm test` is not affected, because Vitest transforms the `.ts` files itself. To open the directory there, it has to be in a public GitHub repository. Playwright (`pnpm shots`) does not run on StackBlitz.
+[Opening it on StackBlitz](https://stackblitz.com/~/github.com/annrie/kensho?startScript=vue-i18n-11.4.26&file=vue-i18n-11.4.26/fixture/cases.ts) runs `pnpm install`, `pnpm compare` and `pnpm test` in turn (checked on 2026-12-19; StackBlitz had Node v24.22.2 and pnpm 8.15.6).
+
+- With the npm on StackBlitz (10.8.2), `npm install` fails with `Cannot read properties of null (reading 'edgesOut')`, apparently while resolving the two versions installed as npm aliases. Use pnpm there.
+- Add translations to `fixture/cases.ts` and run `pnpm compare` in the terminal to compare them on the spot.
+- Playwright (`pnpm shots`) does not run on StackBlitz. Check in browsers on your own machine.
