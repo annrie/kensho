@@ -3,6 +3,6 @@
   "private": true,
   "description": "StackBlitz で開いたときに題材ごとの検証を起動するためのスクリプトだけを置く。依存は各ディレクトリにある",
   "scripts": {
-    "vue-i18n-11.4.26": "cd vue-i18n-11.4.26 && pnpm install && pnpm compare && pnpm test"
+    "vue-i18n-11.4.26": "cd vue-i18n-11.4.26 && pnpm install && pnpm compare && pnpm test && pnpm serve"
   }
 }

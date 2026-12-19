@@ -53,11 +53,11 @@ pnpm serve            # 手で見るとき。http://127.0.0.1:4178/?case=attack
 
 ## StackBlitz について
 
-[StackBlitz で開く](https://stackblitz.com/~/github.com/annrie/kensho?startScript=vue-i18n-11.4.26&file=vue-i18n-11.4.26/fixture/cases.ts)と、`pnpm install`・`pnpm compare`・`pnpm test` が順に走る(2026-12-19 に確認。StackBlitz の Node は v24.22.2、pnpm は 8.15.6)。
+[StackBlitz で開く](https://stackblitz.com/~/github.com/annrie/kensho?startScript=vue-i18n-11.4.26&file=vue-i18n-11.4.26/fixture/cases.ts)と、`pnpm install`・`pnpm compare`・`pnpm test`・`pnpm serve` が順に走り、右側のプレビューに 2 つの版の表示が並ぶ(2026-12-19 に確認。StackBlitz の Node は v24.22.2、pnpm は 8.15.6)。
 
 - StackBlitz の npm(10.8.2)では `npm install` が `Cannot read properties of null (reading 'edgesOut')` で落ちる。npm の別名で入れた 2 つの版の解決で失敗しているとみられる。StackBlitz では pnpm を使う。
-- `fixture/cases.ts` に翻訳文を足して、ターミナルで `pnpm compare` を打てば、その場で比べられる。
-- Playwright(`pnpm shots`)は StackBlitz では動かない。ブラウザで確かめるのは手元で。
+- `fixture/cases.ts` に翻訳文を足したら、ターミナルで Ctrl+C を押してサーバーを止め、`cd vue-i18n-11.4.26` で移ってから `pnpm compare` を打つと、その場で比べられる。プレビューを見直すときは `pnpm serve` を打ち直す。
+- Playwright(`pnpm shots`)は StackBlitz では動かない。プレビューで分かるのは、いま開いているブラウザでの結果だけなので、3 つのブラウザで確かめるのは手元で。
 
 ---
 
@@ -116,8 +116,8 @@ The `onerror` body is `document.body.dataset.fired=1`, not `alert()`, because di
 
 ## About StackBlitz
 
-[Opening it on StackBlitz](https://stackblitz.com/~/github.com/annrie/kensho?startScript=vue-i18n-11.4.26&file=vue-i18n-11.4.26/fixture/cases.ts) runs `pnpm install`, `pnpm compare` and `pnpm test` in turn (checked on 2026-12-19; StackBlitz had Node v24.22.2 and pnpm 8.15.6).
+[Opening it on StackBlitz](https://stackblitz.com/~/github.com/annrie/kensho?startScript=vue-i18n-11.4.26&file=vue-i18n-11.4.26/fixture/cases.ts) runs `pnpm install`, `pnpm compare`, `pnpm test` and `pnpm serve` in turn, and the preview on the right shows the two versions side by side (checked on 2026-12-19; StackBlitz had Node v24.22.2 and pnpm 8.15.6).
 
 - With the npm on StackBlitz (10.8.2), `npm install` fails with `Cannot read properties of null (reading 'edgesOut')`, apparently while resolving the two versions installed as npm aliases. Use pnpm there.
-- Add translations to `fixture/cases.ts` and run `pnpm compare` in the terminal to compare them on the spot.
-- Playwright (`pnpm shots`) does not run on StackBlitz. Check in browsers on your own machine.
+- After adding translations to `fixture/cases.ts`, press Ctrl+C in the terminal to stop the server, run `cd vue-i18n-11.4.26`, then `pnpm compare` to compare them on the spot. Run `pnpm serve` again to refresh the preview.
+- Playwright (`pnpm shots`) does not run on StackBlitz. The preview only shows the result in the browser you are using, so check the three browsers on your own machine.
