@@ -7,7 +7,7 @@
 //   { before, after } … 動くなら true
 //
 // onerror の中身は alert() にしない。ダイアログはスクリーンショットに写らないため、
-// body に印を付けて、ページ側の CSS で赤い帯を出す。
+// body に印を付けて、ページ側の CSS で「✕ 実行された」の帯を出す。
 
 export type Case = {
   id: string

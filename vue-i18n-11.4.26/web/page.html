@@ -2,7 +2,8 @@
 <!--
   片方の版の vue-i18n で、翻訳文を v-html に描く。
   page.html?side=before&case=attack のように、版(side)とケース(case)をクエリーで選ぶ。
-  onerror が動くと body に data-fired が付き、赤い帯が出る。
+  onerror が動くと body に data-fired が付き、帯が「✕ 実行された」に変わる。
+  色の見え方によらず区別できるように、記号・言葉・明るさ(濃い橙の地に白字 / 淡い青の地に紺の字)でも分けている。
   画像の読み込み(失敗)が済んだら body に data-ready を付ける(Playwright はこれを待つ)。
 -->
 <html lang="ja">
@@ -12,9 +13,9 @@
   <style>
     body { font: 14px/1.6 system-ui, sans-serif; margin: 0; padding: 12px 16px; color: #1f2328; background: #fff; }
     h1 { font-size: 16px; margin: 0 0 8px; }
-    .status { padding: 6px 10px; border-radius: 4px; font-weight: 600; margin-bottom: 10px; }
-    .status.safe { background: #dafbe1; color: #116329; }
-    .status.fired { background: #ffebe9; color: #a40e26; display: none; }
+    .status { padding: 6px 10px; border-radius: 4px; font-weight: 600; margin-bottom: 10px; border: 2px solid; }
+    .status.safe { background: #eaf5ff; color: #0a3069; border-color: #0969da; }
+    .status.fired { background: #a63a00; color: #fff; border-color: #a63a00; display: none; }
     body[data-fired] .status.safe { display: none; }
     body[data-fired] .status.fired { display: block; }
     h2 { font-size: 12px; color: #59636e; margin: 12px 0 4px; font-weight: 600; }
@@ -24,8 +25,8 @@
 </head>
 <body>
   <h1 id="title">読み込み中</h1>
-  <div class="status safe">onerror は動いていない</div>
-  <div class="status fired">onerror が動いた(翻訳文のスクリプトが実行された)</div>
+  <div class="status safe">✓ 実行されていない: onerror は動いていない</div>
+  <div class="status fired">✕ 実行された: 翻訳文の onerror が動いた</div>
   <h2>v-html で描いた結果</h2>
   <div id="app"></div>
   <h2>t() が返した文字列(サニタイズ後)</h2>

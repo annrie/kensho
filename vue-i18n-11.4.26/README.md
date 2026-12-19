@@ -40,7 +40,7 @@ pnpm serve            # 手で見るとき。http://127.0.0.1:4178/?case=attack
 | `scripts/compare.ts` | 出力を並べて表示する |
 | `test/compare.test.ts` | 出力をスナップショットに固定する |
 | `scripts/serve.ts` | ブラウザ用の配信(Node の標準機能だけ) |
-| `web/page.html` | 片方の版で `v-html` に描く。onerror が動くと赤い帯が出る |
+| `web/page.html` | 片方の版で `v-html` に描く。onerror が動くと「✕ 実行された」の帯が出る(色だけに頼らない) |
 | `web/index.html` | before と after を左右に並べる(撮影用) |
 | `e2e/shots.spec.ts` | 3 ブラウザで確かめて撮る |
 
@@ -103,7 +103,7 @@ pnpm serve            # to look by hand: http://127.0.0.1:4178/?case=attack
 | `scripts/compare.ts` | Prints the outputs side by side |
 | `test/compare.test.ts` | Freezes the outputs as snapshots |
 | `scripts/serve.ts` | Serves the browser pages (Node built-ins only) |
-| `web/page.html` | Renders with `v-html` in one version; a red bar appears if onerror runs |
+| `web/page.html` | Renders with `v-html` in one version; a bar reading "✕ 実行された" (executed) appears if onerror runs, so the result does not rely on colour alone |
 | `web/index.html` | Shows before and after side by side (for screenshots) |
 | `e2e/shots.spec.ts` | Checks the three browsers and takes the screenshots |
 
