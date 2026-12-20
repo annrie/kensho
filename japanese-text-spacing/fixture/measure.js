@@ -152,7 +152,7 @@ const note = document.createElement('pre')
 note.style.font = '14px/1.6 ui-monospace, monospace'
 note.textContent = JSON.stringify(window.__result, null, 2)
 if (name) {
-  const res = await fetch(`/save?name=${encodeURIComponent(name)}`, { method: 'POST', body: JSON.stringify(window.__result) })
+  const res = await fetch(`/save?name=${encodeURIComponent(name)}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(window.__result) })
   note.textContent = `${res.ok ? '保存しました。このタブは閉じてかまいません' : `保存できませんでした(${res.status})`}\n\n${note.textContent}`
 }
 document.body.append(note)

@@ -20,7 +20,13 @@ export function start(port: number) {
   const server = createServer(async (req, res) => {
     const { pathname, searchParams } = new URL(req.url ?? '/', 'http://localhost')
     if (pathname === '/save' && req.method === 'POST') {
-      // 手で開いたブラウザの結果。書ける名前はこの 3 つだけにし、大きさも制限する
+      // 手で開いたブラウザの結果。ほかのサイトから書き換えられないよう、この見本のページからの JSON だけを受け取る。
+      // 書ける名前は下の 3 つだけにし、大きさも制限する
+      const host = `127.0.0.1:${port}`
+      if (req.headers.host !== host || req.headers.origin !== `http://${host}` || req.headers['content-type'] !== 'application/json') {
+        res.writeHead(403).end('この見本のページからだけ保存できます')
+        return
+      }
       const name = searchParams.get('name') ?? ''
       let body = ''
       for await (const chunk of req) {
