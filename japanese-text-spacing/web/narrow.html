@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>狭い列での auto-phrase</title>
+    <style>
+      body { margin: 0; padding: 20px; color: #1a1a1a; background: #fff; font: 18px/1.6 "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", sans-serif; }
+      .row { display: flex; flex-wrap: wrap; gap: 90px; }
+      .name { margin: 0 0 6px; font-size: 15px; }
+      /* 幅 150px の枠の中に grid で見出しを置く */
+      .card { display: grid; width: 150px; border: 2px dashed #444; }
+      h2 { margin: 0; padding: 6px 0; font-size: 26px; line-height: 1.4; background: #e4e4e4; }
+      #only h2, #both h2 { word-break: auto-phrase; }
+      #both h2 { overflow-wrap: anywhere; }
+    </style>
+  </head>
+  <body>
+    <div class="row">
+      <div><p class="name">指定なし</p><div class="card" id="none"><h2>万華鏡連続殺人の謎</h2></div></div>
+      <div><p class="name">✕ auto-phrase だけ</p><div class="card" id="only"><h2>万華鏡連続殺人の謎</h2></div></div>
+      <div><p class="name">○ overflow-wrap も指定</p><div class="card" id="both"><h2>万華鏡連続殺人の謎</h2></div></div>
+    </div>
+  </body>
+</html>

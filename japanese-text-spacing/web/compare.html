@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>文字組み CSS の前と後</title>
+    <style>
+      body { margin: 0; padding: 20px; color: #1a1a1a; background: #f2f2f2; font: 18px/1.6 "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", sans-serif; }
+      .pair { display: flex; flex-wrap: wrap; gap: 20px; }
+      figure { margin: 0; }
+      figcaption { margin: 0 0 6px; font-weight: 700; }
+      iframe { display: block; box-sizing: border-box; width: 362px; height: 560px; background: #fff; }
+      /* 前と後は、言葉と線の種類で見分ける（色だけに頼らない） */
+      .before iframe { border: 3px dashed #444; }
+      .after iframe { border: 3px solid #444; }
+    </style>
+  </head>
+  <body>
+    <div class="pair">
+      <figure class="before"><figcaption>指定する前</figcaption><iframe src="/sample.html?css=off" title="指定する前の見本"></iframe></figure>
+      <figure class="after"><figcaption>指定した後</figcaption><iframe src="/sample.html?css=on" title="指定した後の見本"></iframe></figure>
+    </div>
+  </body>
+</html>

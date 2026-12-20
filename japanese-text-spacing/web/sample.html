@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>文字組み CSS の見本</title>
+    <style>
+      body { margin: 0; padding: 16px; color: #1a1a1a; background: #fff; font: 20px/1.7 "Hiragino Sans", "Noto Sans CJK JP", "Yu Gothic", sans-serif; }
+      section { margin: 0 0 20px; }
+      .name { margin: 0 0 4px; font-size: 14px; color: #555; }
+      .box { width: 320px; border: 1px dashed #999; }
+      .box > * { margin: 0; }
+      h2 { font-size: 26px; line-height: 1.4; }
+      pre { width: 320px; margin: 0; overflow-x: auto; font: 16px/1.5 Menlo, "Hiragino Sans", monospace; }
+    </style>
+    <!-- 記事に載せているコード。?css=on のときだけ有効にする -->
+    <style id="typo" media="not all">
+      :root {
+        text-autospace: normal;
+        text-spacing-trim: trim-start;
+      }
+
+      h1, h2, h3 {
+        word-break: auto-phrase;
+        overflow-wrap: anywhere;
+      }
+
+      pre, code, kbd, samp, time, input, textarea {
+        text-autospace: no-autospace;
+      }
+
+      pre {
+        text-spacing-trim: space-all;
+      }
+    </style>
+    <script>
+      if (new URLSearchParams(location.search).get('css') === 'on') document.getElementById('typo').media = 'all'
+    </script>
+  </head>
+  <body>
+    <section>
+      <p class="name">日本語と英数字の間</p>
+      <div class="box"><p id="spacing">2026年のWeb制作では、HTMLとCSSだけでできることが増えました。</p></div>
+    </section>
+    <section>
+      <p class="name">行頭のかぎかっこ</p>
+      <div class="box"><p id="trim">「一行目の先頭」と<br>「二行目の先頭」を<br>「かぎ」でそろえる。</p></div>
+    </section>
+    <section>
+      <p class="name">見出しの改行</p>
+      <div class="box"><h2 id="phrase">FoundationでCSSスプライトを使う</h2></div>
+    </section>
+    <section>
+      <p class="name">コード（どちらも同じ）</p>
+      <pre id="code">const title = 'CSSの見本'
+const year  = '2026年'</pre>
+    </section>
+  </body>
+</html>

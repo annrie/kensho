@@ -1,0 +1,156 @@
+{
+  "version": "159.0.8154.113",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "supports": {
+    "text-autospace: normal": true,
+    "text-autospace: no-autospace": true,
+    "text-autospace: ideograph-alpha": false,
+    "text-autospace: replace": false,
+    "text-spacing-trim: normal": true,
+    "text-spacing-trim: trim-start": true,
+    "word-break: auto-phrase": true
+  },
+  "initial": {
+    "text-autospace": "no-autospace",
+    "text-spacing-trim": "normal"
+  },
+  "autospace": {
+    "Web制作": {
+      "指定なし": 4.286,
+      "normal": 4.411,
+      "no-autospace": 4.286
+    },
+    "Web 制作": {
+      "指定なし": 4.619,
+      "normal": 4.619,
+      "no-autospace": 4.619
+    },
+    "2026年": {
+      "指定なし": 3.692,
+      "normal": 3.817,
+      "no-autospace": 3.692
+    },
+    "2026 年": {
+      "指定なし": 4.025,
+      "normal": 4.025,
+      "no-autospace": 4.025
+    },
+    "CSS(日本語)": {
+      "指定なし": 5.87,
+      "normal": 5.87,
+      "no-autospace": 5.87
+    },
+    "第3回": {
+      "指定なし": 2.673,
+      "normal": 2.923,
+      "no-autospace": 2.673
+    },
+    "カタカナABC": {
+      "指定なし": 6.253,
+      "normal": 6.378,
+      "no-autospace": 6.253
+    }
+  },
+  "gapAcrossTags": {
+    "Web制作": 0.125,
+    "<span>Web</span>制作": 0.125,
+    "<a href=\"#\">Web</a>制作": 0.125,
+    "<b>Web</b>制作": 0.125,
+    "<code>Web</code>制作": 0.125,
+    "制作<a href=\"#\">Web</a>": 0.125
+  },
+  "autospaceLang": {
+    "lang=ja": 4.411,
+    "lang=en": 4.411,
+    "lang=(空)": 4.411
+  },
+  "inherited": {
+    "p": "normal",
+    "pre": "normal",
+    "code": "normal",
+    "time": "normal",
+    "input": "normal",
+    "textarea": "normal",
+    "button": "normal"
+  },
+  "trim": {
+    "「": {
+      "指定なし": 1,
+      "normal": 1,
+      "space-all": 1,
+      "trim-start": 1,
+      "palt": 0.5
+    },
+    "です。「": {
+      "指定なし": 3.4,
+      "normal": 3.4,
+      "space-all": 3.9,
+      "trim-start": 3.4,
+      "palt": 2.752
+    },
+    "は、「": {
+      "指定なし": 2.5,
+      "normal": 2.5,
+      "space-all": 3,
+      "trim-start": 2.5,
+      "palt": 1.954
+    },
+    "」「": {
+      "指定なし": 1.5,
+      "normal": 1.5,
+      "space-all": 2,
+      "trim-start": 1.5,
+      "palt": 1
+    },
+    "。」": {
+      "指定なし": 1.5,
+      "normal": 1.5,
+      "space-all": 2,
+      "trim-start": 1.5,
+      "palt": 1
+    },
+    "）、（": {
+      "指定なし": 2,
+      "normal": 2,
+      "space-all": 3,
+      "trim-start": 2,
+      "palt": 1.5
+    }
+  },
+  "lineStart": {
+    "指定なし": "1・1",
+    "normal": "1・1",
+    "space-all": "1・1",
+    "trim-start": "0.5・0.5",
+    "palt": "0.5・0.5"
+  },
+  "phrase": {
+    "指定なし": [
+      "読みやすい日本語",
+      "のために見出しの",
+      "改行位置を整える"
+    ],
+    "auto-phrase (lang=ja)": [
+      "読みやすい",
+      "日本語のために",
+      "見出しの",
+      "改行位置を整える"
+    ],
+    "auto-phrase (lang=en)": [
+      "読みやすい日本語",
+      "のために見出しの",
+      "改行位置を整える"
+    ],
+    "text-wrap: balance": [
+      "読みやすい日本語",
+      "のために見出しの",
+      "改行位置を整える"
+    ],
+    "auto-phrase + balance": [
+      "読みやすい",
+      "日本語のために",
+      "見出しの",
+      "改行位置を整える"
+    ]
+  }
+}

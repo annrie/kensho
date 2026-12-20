@@ -1,0 +1,17 @@
+{
+  "name": "kensho-japanese-text-spacing",
+  "private": true,
+  "type": "module",
+  "description": "text-autospace・text-spacing-trim・word-break: auto-phrase の効き方を、ブラウザごとに測って比べる",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "serve": "node scripts/serve.ts",
+    "measure": "node scripts/measure.ts",
+    "shots": "node scripts/shots.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}
