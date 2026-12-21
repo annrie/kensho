@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AccentColor と accent-color の見本</title>
+    <style>
+      body { margin: 24px; font: 15px/1.7 system-ui, "Hiragino Sans", sans-serif; color: #1f2937; background: #fff; }
+      h1 { font-size: 20px; margin: 0 0 4px; }
+      .lead { margin: 0 0 16px; color: #4b5563; }
+      .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; align-items: start; }
+      .case { border: 1px solid #d1d5db; border-radius: 8px; padding: 12px; background: #fff; color: #1f2937; }
+      .case h2 { font-size: 15px; margin: 0 0 2px; }
+      .case code { font-size: 13px; }
+      .css { margin: 0 0 8px; font: 12px/1.5 ui-monospace, monospace; color: #4b5563; white-space: pre-wrap; }
+      .controls { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
+      .controls input[type=range] { width: 80px; }
+      .controls progress { width: 60px; }
+      /* ここが本題。自作の部品から、フォーム部品と同じ色を参照する */
+      .swatch { background: AccentColor; color: AccentColorText; border-radius: 6px; padding: 6px 10px; font-weight: 600; }
+      .inner { margin-top: 8px; border: 1px dashed #9ca3af; border-radius: 6px; padding: 8px; }
+      output { display: block; margin-top: 6px; font: 12px/1.5 ui-monospace, monospace; color: inherit; white-space: pre-wrap; }
+      @property --brand-reg { syntax: '<color>'; inherits: true; initial-value: transparent; }
+    </style>
+  </head>
+  <body>
+    <h1>AccentColor と accent-color</h1>
+    <p class="lead">各枠の帯は <code>background: AccentColor; color: AccentColorText</code>。下の数値は、その要素で計算された色(<code>getComputedStyle</code>)。</p>
+
+    <div class="grid">
+      <section class="case">
+        <h2>1. 指定なし</h2>
+        <p class="css">accent-color: auto(初期値)</p>
+        <div class="controls"><input type="checkbox" checked aria-label="見本" /><input type="radio" checked aria-label="見本" /><input type="range" aria-label="見本" /><progress value="60" max="100"></progress></div>
+        <div class="swatch" data-probe="auto">ボタン風の帯</div>
+      </section>
+
+      <section class="case" style="color-scheme: dark; background: #111827; color: #e5e7eb">
+        <h2>2. 指定なし + ダーク</h2>
+        <p class="css" style="color: #9ca3af">color-scheme: dark</p>
+        <div class="controls"><input type="checkbox" checked aria-label="見本" /><input type="radio" checked aria-label="見本" /><input type="range" aria-label="見本" /><progress value="60" max="100"></progress></div>
+        <div class="swatch" data-probe="auto-dark">ボタン風の帯</div>
+      </section>
+
+      <section class="case" style="accent-color: #1e3a8a">
+        <h2>3. 濃い紺</h2>
+        <p class="css">accent-color: #1e3a8a</p>
+        <div class="controls"><input type="checkbox" checked aria-label="見本" /><input type="radio" checked aria-label="見本" /><input type="range" aria-label="見本" /><progress value="60" max="100"></progress></div>
+        <div class="swatch" data-probe="dark">ボタン風の帯</div>
+      </section>
+
+      <section class="case" style="accent-color: #c2410c">
+        <h2>4. 朱色</h2>
+        <p class="css">accent-color: #c2410c</p>
+        <div class="controls"><input type="checkbox" checked aria-label="見本" /><input type="radio" checked aria-label="見本" /><input type="range" aria-label="見本" /><progress value="60" max="100"></progress></div>
+        <div class="swatch" data-probe="orange">ボタン風の帯</div>
+      </section>
+
+      <section class="case" style="accent-color: #fde047">
+        <h2>5. 明るい黄</h2>
+        <p class="css">accent-color: #fde047</p>
+        <div class="controls"><input type="checkbox" checked aria-label="見本" /><input type="radio" checked aria-label="見本" /><input type="range" aria-label="見本" /><progress value="60" max="100"></progress></div>
+        <div class="swatch" data-probe="light">ボタン風の帯</div>
+      </section>
+
+      <section class="case" style="accent-color: #1e3a8a">
+        <h2>6. 入れ子で上書き</h2>
+        <p class="css">外: accent-color: #1e3a8a
+内: accent-color: #fde047</p>
+        <div class="swatch" data-probe="nested-outer">外側の帯</div>
+        <div class="inner" style="accent-color: #fde047">
+          <div class="controls"><input type="checkbox" checked aria-label="見本" /><input type="radio" checked aria-label="見本" /></div>
+          <div class="swatch" data-probe="nested-inner">内側の帯</div>
+        </div>
+      </section>
+
+      <section class="case" style="accent-color: #1e3a8a; color: AccentColor">
+        <h2>7. color を継ぐ</h2>
+        <p class="css" style="color: inherit">外: accent-color: #1e3a8a; color: AccentColor
+内: accent-color: #fde047(color は書かない)</p>
+        <div class="inner" style="accent-color: #fde047">
+          <p style="margin: 0; font-weight: 600" data-probe="inherit-color">この文字の色は、外と内のどちらの accent-color か</p>
+        </div>
+      </section>
+
+      <section class="case" style="accent-color: #1e3a8a; --brand: AccentColor; --brand-reg: AccentColor">
+        <h2>8. カスタムプロパティに入れる</h2>
+        <p class="css">外: accent-color: #1e3a8a; --brand: AccentColor
+内: accent-color: #fde047
+上: background: var(--brand)
+下: @property で &lt;color&gt; を登録した --brand-reg</p>
+        <div class="inner" style="accent-color: #fde047">
+          <div class="swatch" style="background: var(--brand)" data-probe="var-plain">登録なしの変数</div>
+          <div class="swatch" style="background: var(--brand-reg); margin-top: 6px" data-probe="var-registered">登録した変数</div>
+        </div>
+      </section>
+
+      <section class="case" style="accent-color: #c2410c">
+        <h2>9. color-mix() で薄める</h2>
+        <p class="css">accent-color: #c2410c
+background: color-mix(in srgb, AccentColor 15%, white)</p>
+        <div class="swatch" style="background: color-mix(in srgb, AccentColor 15%, white); color: AccentColor" data-probe="color-mix">薄い背景に濃い文字</div>
+      </section>
+
+      <section class="case" style="--accent: #1e3a8a; accent-color: var(--accent)">
+        <h2>10. 変数と contrast-color()</h2>
+        <p class="css">--accent: #1e3a8a; accent-color: var(--accent)
+background: var(--accent)
+color: contrast-color(var(--accent))</p>
+        <div class="controls"><input type="checkbox" checked aria-label="見本" /><input type="radio" checked aria-label="見本" /><input type="range" aria-label="見本" /><progress value="60" max="100"></progress></div>
+        <div class="swatch" style="background: var(--accent); color: contrast-color(var(--accent))" data-probe="var-contrast">ボタン風の帯</div>
+        <div class="inner" style="--accent: #fde047; accent-color: var(--accent)">
+          <div class="swatch" style="background: var(--accent); color: contrast-color(var(--accent))" data-probe="var-contrast-inner">内側で --accent を上書き</div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="/fixture/measure.js"></script>
+  </body>
+</html>

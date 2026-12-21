@@ -1,0 +1,17 @@
+{
+  "name": "kensho-accent-color",
+  "private": true,
+  "type": "module",
+  "description": "システムカラーの AccentColor・AccentColorText が accent-color の値に追従するかを、ブラウザごとに比べる",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "serve": "node scripts/serve.ts",
+    "measure": "node scripts/measure.ts",
+    "shots": "node scripts/shots.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

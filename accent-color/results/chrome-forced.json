@@ -1,0 +1,90 @@
+{
+  "version": "159.0.8154.113",
+  "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "supports": {
+    "color: AccentColor": true,
+    "color: AccentColorText": true,
+    "accent-color: red": true
+  },
+  "forcedColors": true,
+  "probes": {
+    "auto": {
+      "accentColor": "auto",
+      "background": "rgb(0, 117, 255)",
+      "color": "rgb(255, 255, 255)",
+      "contrast": 4.21
+    },
+    "auto-dark": {
+      "accentColor": "auto",
+      "background": "rgb(0, 117, 255)",
+      "color": "rgb(255, 255, 255)",
+      "contrast": 4.21
+    },
+    "dark": {
+      "accentColor": "auto",
+      "background": "rgb(0, 117, 255)",
+      "color": "rgb(255, 255, 255)",
+      "contrast": 4.21
+    },
+    "orange": {
+      "accentColor": "auto",
+      "background": "rgb(0, 117, 255)",
+      "color": "rgb(255, 255, 255)",
+      "contrast": 4.21
+    },
+    "light": {
+      "accentColor": "auto",
+      "background": "rgb(0, 117, 255)",
+      "color": "rgb(255, 255, 255)",
+      "contrast": 4.21
+    },
+    "nested-outer": {
+      "accentColor": "auto",
+      "background": "rgb(0, 117, 255)",
+      "color": "rgb(255, 255, 255)",
+      "contrast": 4.21
+    },
+    "nested-inner": {
+      "accentColor": "auto",
+      "background": "rgb(0, 117, 255)",
+      "color": "rgb(255, 255, 255)",
+      "contrast": 4.21
+    },
+    "inherit-color": {
+      "accentColor": "auto",
+      "background": "rgba(255, 255, 255, 0)",
+      "color": "rgb(0, 117, 255)",
+      "contrast": null
+    },
+    "var-plain": {
+      "accentColor": "auto",
+      "background": "rgb(0, 117, 255)",
+      "color": "rgb(255, 255, 255)",
+      "contrast": 4.21
+    },
+    "var-registered": {
+      "accentColor": "auto",
+      "background": "rgb(255, 255, 255)",
+      "color": "rgb(255, 255, 255)",
+      "contrast": 1
+    },
+    "color-mix": {
+      "accentColor": "auto",
+      "background": "rgb(255, 255, 255)",
+      "color": "rgb(0, 117, 255)",
+      "contrast": 4.21
+    },
+    "var-contrast": {
+      "accentColor": "auto",
+      "background": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 21
+    },
+    "var-contrast-inner": {
+      "accentColor": "auto",
+      "background": "rgb(255, 255, 255)",
+      "color": "rgb(0, 0, 0)",
+      "contrast": 21
+    }
+  }
+}
