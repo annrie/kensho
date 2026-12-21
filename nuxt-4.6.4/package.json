@@ -1,0 +1,14 @@
+{
+  "name": "kensho-nuxt-4.6.4",
+  "private": true,
+  "type": "module",
+  "description": "Nuxt 4.6.4 のセキュリティ修正で変わった動き(エラーの詳細、キャッシュのルートルール、エンコードされたスラッシュ)を、4.6.3・4.6.4・4.7.1 で比べる",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "install:all": "node scripts/each.ts install",
+    "build": "node scripts/sync.ts && node scripts/each.ts build",
+    "compare": "node scripts/compare.ts"
+  }
+}

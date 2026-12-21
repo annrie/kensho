@@ -1,0 +1,15 @@
+{
+  "name": "kensho-nuxt-v4.6.3-nitro2.13.5",
+  "private": true,
+  "type": "module",
+  "description": "Nuxt 4.6.3 と nitropack 2.13.5(セキュリティ修正の前)",
+  "scripts": {
+    "build": "nuxt build",
+    "start": "node .output/server/index.mjs"
+  },
+  "dependencies": {
+    "nuxt": "4.6.3",
+    "vue": "3.5.47",
+    "vue-router": "5.5.3"
+  }
+}

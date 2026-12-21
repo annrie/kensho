@@ -1,0 +1,220 @@
+{
+  "version": "v4.6.3-nitro2.13.5",
+  "errors": {
+    "/error-plain": {
+      "status": 500,
+      "shown": {
+        "statusCode": 500,
+        "statusMessage": "Server Error",
+        "message": "内部の情報: db-password=dummy-secret"
+      },
+      "leftInHtml": [
+        "new Error の説明"
+      ],
+      "json": {
+        "status": 500,
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://127.0.0.1:3402/error-plain\",\n  \"statusCode\": 500,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"内部の情報: db-password=dummy-secret\"\n}"
+      }
+    },
+    "/error-create": {
+      "status": 500,
+      "shown": {
+        "statusCode": 500,
+        "statusMessage": "Created Error",
+        "message": "createError で作った説明",
+        "data": {
+          "hint": "data に入れた値"
+        }
+      },
+      "leftInHtml": [
+        "createError の message",
+        "createError の data"
+      ],
+      "json": {
+        "status": 500,
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://127.0.0.1:3402/error-create\",\n  \"statusCode\": 500,\n  \"statusMessage\": \"Created Error\",\n  \"message\": \"createError で作った説明\",\n  \"data\": {\n    \"hint\": \"data に入れた値\"\n  }\n}"
+      }
+    },
+    "/error-404": {
+      "status": 404,
+      "shown": {
+        "statusCode": 404,
+        "statusMessage": "ブログ記事が見つかりません",
+        "message": "ブログ記事が見つかりません"
+      },
+      "leftInHtml": [],
+      "json": {
+        "status": 404,
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://127.0.0.1:3402/error-404\",\n  \"statusCode\": 404,\n  \"statusMessage\": \"ブログ記事が見つかりません\",\n  \"message\": \"ブログ記事が見つかりません\"\n}"
+      }
+    },
+    "/error-fetch": {
+      "status": 503,
+      "shown": {
+        "statusCode": 503,
+        "statusMessage": "Server Error",
+        "message": "[GET] \"/api/boom\": 503 Server Error",
+        "data": {
+          "error": true,
+          "url": "http://localhost/api/boom",
+          "statusCode": 503,
+          "statusMessage": "Server Error",
+          "message": "API の中の説明",
+          "data": {
+            "hint": "API の data"
+          }
+        }
+      },
+      "leftInHtml": [
+        "API の message",
+        "API の data"
+      ],
+      "json": {
+        "status": 503,
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://127.0.0.1:3402/error-fetch\",\n  \"statusCode\": 503,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"[GET] \\\"/api/boom\\\": 503 Server Error\",\n  \"data\": {\n    \"error\": true,\n    \"url\": \"http://localhost/api/boom\",\n    \"statusCode\": 503,\n    \"statusMessage\": \"Server Error\",\n    \"message\": \"API の中の説明\",\n    \"data\": {\n      \"hint\": \"API の data\"\n    }\n  }\n}"
+      }
+    },
+    "/error-fetch-wrap": {
+      "status": 503,
+      "shown": {
+        "statusCode": 503,
+        "statusMessage": "Server Error",
+        "message": "[GET] \"/api/boom\": 503 Server Error",
+        "data": {
+          "error": true,
+          "url": "http://localhost/api/boom",
+          "statusCode": 503,
+          "statusMessage": "Server Error",
+          "message": "API の中の説明",
+          "data": {
+            "hint": "API の data"
+          }
+        }
+      },
+      "leftInHtml": [
+        "API の message",
+        "API の data"
+      ],
+      "json": {
+        "status": 503,
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://127.0.0.1:3402/error-fetch-wrap\",\n  \"statusCode\": 503,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"[GET] \\\"/api/boom\\\": 503 Server Error\",\n  \"data\": {\n    \"error\": true,\n    \"url\": \"http://localhost/api/boom\",\n    \"statusCode\": 503,\n    \"statusMessage\": \"Server Error\",\n    \"message\": \"API の中の説明\",\n    \"data\": {\n      \"hint\": \"API の data\"\n    }\n  }\n}"
+      }
+    },
+    "/error-fetch-pick": {
+      "status": 503,
+      "shown": {
+        "statusCode": 503,
+        "statusMessage": "Server Error",
+        "message": "API の中の説明"
+      },
+      "leftInHtml": [
+        "API の message"
+      ],
+      "json": {
+        "status": 503,
+        "body": "{\n  \"error\": true,\n  \"url\": \"http://127.0.0.1:3402/error-fetch-pick\",\n  \"statusCode\": 503,\n  \"statusMessage\": \"Server Error\",\n  \"message\": \"API の中の説明\"\n}"
+      }
+    }
+  },
+  "cache": {
+    "GET plain": {
+      "cached": true,
+      "responses": [
+        {
+          "status": 200,
+          "n": 1,
+          "cacheControl": "s-maxage=60, stale-while-revalidate",
+          "setCookie": false
+        },
+        {
+          "status": 200,
+          "n": 1,
+          "cacheControl": "s-maxage=60, stale-while-revalidate",
+          "setCookie": false
+        }
+      ]
+    },
+    "POST plain": {
+      "cached": true,
+      "responses": [
+        {
+          "status": 200,
+          "n": 1,
+          "cacheControl": "s-maxage=60, stale-while-revalidate",
+          "setCookie": false
+        },
+        {
+          "status": 200,
+          "n": 1,
+          "cacheControl": "s-maxage=60, stale-while-revalidate",
+          "setCookie": false
+        }
+      ]
+    },
+    "GET cookie": {
+      "cached": true,
+      "responses": [
+        {
+          "status": 200,
+          "n": 1,
+          "cacheControl": "s-maxage=60, stale-while-revalidate",
+          "setCookie": true
+        },
+        {
+          "status": 200,
+          "n": 1,
+          "cacheControl": "s-maxage=60, stale-while-revalidate",
+          "setCookie": true
+        }
+      ]
+    },
+    "GET private": {
+      "cached": true,
+      "responses": [
+        {
+          "status": 200,
+          "n": 1,
+          "cacheControl": "s-maxage=60, stale-while-revalidate",
+          "setCookie": false
+        },
+        {
+          "status": 200,
+          "n": 1,
+          "cacheControl": "s-maxage=60, stale-while-revalidate",
+          "setCookie": false
+        }
+      ]
+    },
+    "GET nostore": {
+      "cached": true,
+      "responses": [
+        {
+          "status": 200,
+          "n": 1,
+          "cacheControl": "s-maxage=60, stale-while-revalidate",
+          "setCookie": false
+        },
+        {
+          "status": 200,
+          "n": 1,
+          "cacheControl": "s-maxage=60, stale-while-revalidate",
+          "setCookie": false
+        }
+      ]
+    }
+  },
+  "encodedSlash": {
+    "/api/ping": {
+      "status": 200,
+      "rule": "api"
+    },
+    "/api%2Fping": {
+      "status": 404,
+      "rule": null
+    },
+    "/api%2fping": {
+      "status": 404,
+      "rule": null
+    }
+  }
+}

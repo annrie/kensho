@@ -1,0 +1,6 @@
+# scripts/sync.ts が src/ から写すもの
+versions/*/app/
+versions/*/server/
+versions/*/nuxt.config.ts
+versions/*/.nuxt/
+versions/*/.output/
