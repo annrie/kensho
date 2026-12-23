@@ -10,6 +10,7 @@
 | [`japanese-text-spacing`](./japanese-text-spacing) | `text-autospace`・`text-spacing-trim`・`word-break: auto-phrase` の効き方を、ブラウザごとに幅を測って比べる | [開く](https://stackblitz.com/~/github.com/annrie/kensho?startScript=japanese-text-spacing&file=japanese-text-spacing/web/sample.html) |
 | [`nuxt-4.6.4`](./nuxt-4.6.4) | Nuxt 4.6.3・4.6.4・4.7.1 で、本番のエラーページに残る値、`swr` がキャッシュする応答、`%2F` を含むパスへのルートルールを比べる | — |
 | [`accent-color`](./accent-color) | Chrome 159 で `AccentColor`・`AccentColorText` が `accent-color` に追従するかを、ブラウザごとに計算された色で比べる | [開く](https://stackblitz.com/~/github.com/annrie/kensho?startScript=accent-color&file=accent-color/web/sample.html) |
+| [`bottom-sheet`](./bottom-sheet) | CSS のスクロールスナップで作るボトムシートを、自作の最小版と pure-web-bottom-sheet 1.1.1 で比べる。JavaScript なしで動く所も確かめる | [開く](https://stackblitz.com/~/github.com/annrie/kensho?startScript=bottom-sheet&file=bottom-sheet/web/mini.html) |
 
 「—」のディレクトリは、バージョンごとにサイトを組み立てるので、手元で動かします。StackBlitz のリンクを開くと、一番上の `package.json` にある同じ名前のスクリプトが走り、右側のプレビューに結果の画面が出ます。StackBlitz の npm(10.8.2)は、npm の別名で入れた 2 つの版をうまく解決できないので、pnpm を使っています。
 
@@ -29,6 +30,7 @@ A repository for checking, on your own machine, what the articles cover: how ver
 | [`japanese-text-spacing`](./japanese-text-spacing) | Measures, browser by browser, what `text-autospace`, `text-spacing-trim` and `word-break: auto-phrase` change | [Open](https://stackblitz.com/~/github.com/annrie/kensho?startScript=japanese-text-spacing&file=japanese-text-spacing/web/sample.html) |
 | [`nuxt-4.6.4`](./nuxt-4.6.4) | Compares, on Nuxt 4.6.3, 4.6.4 and 4.7.1, what stays on production error pages, which responses `swr` caches, and route rules on paths containing `%2F` | — |
 | [`accent-color`](./accent-color) | Compares, browser by browser, whether `AccentColor` and `AccentColorText` follow `accent-color` (changed in Chrome 159), using computed colors | [Open](https://stackblitz.com/~/github.com/annrie/kensho?startScript=accent-color&file=accent-color/web/sample.html) |
+| [`bottom-sheet`](./bottom-sheet) | Compares a bottom sheet built with CSS scroll snap: a minimal hand-written version and pure-web-bottom-sheet 1.1.1, with and without JavaScript | [Open](https://stackblitz.com/~/github.com/annrie/kensho?startScript=bottom-sheet&file=bottom-sheet/web/mini.html) |
 
 Directories marked "—" build a site for each version, so run them locally. The StackBlitz link runs the script of the same name in the top-level `package.json`, and shows the result page in the preview on the right. The npm on StackBlitz (10.8.2) fails to resolve the two versions installed as npm aliases, so pnpm is used instead.
 

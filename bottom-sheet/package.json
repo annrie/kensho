@@ -1,0 +1,20 @@
+{
+  "name": "kensho-bottom-sheet",
+  "private": true,
+  "type": "module",
+  "description": "CSS のスクロールスナップで作るボトムシートを、自作の最小版と pure-web-bottom-sheet で比べる",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "serve": "node scripts/serve.ts",
+    "measure": "node scripts/measure.ts",
+    "shots": "node scripts/shots.ts"
+  },
+  "dependencies": {
+    "pure-web-bottom-sheet": "1.1.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

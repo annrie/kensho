@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自作の最小版</title>
+<style>
+/* 見本のページの見た目 */
+body { margin: 0; min-height: 200vh; padding: 1rem; font: 1rem/1.8 system-ui, sans-serif; color: #1f2937; background: #fff; }
+button { font: inherit; padding: .5rem 1rem; border: 2px solid #1f2937; border-radius: .5rem; background: #fff; color: inherit; }
+.sheet-panel > * { margin-inline: 1rem; }
+
+/* ここからがボトムシート */
+.sheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: auto;
+  height: 90dvh;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow-y: scroll;
+  overscroll-behavior-y: none;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  pointer-events: none;
+  animation: pick-initial .1s; /* without:initial */
+}
+.sheet:not(:popover-open) {
+  display: none;
+}
+
+.sheet-space {
+  position: relative;
+  height: 100%;
+}
+.sheet-stop {
+  position: absolute;
+  top: var(--at);
+  width: 100%;
+  height: 1px;
+  scroll-snap-align: var(--align, start);
+}
+
+.sheet-panel {
+  display: flow-root; /* without:flow-root */
+  min-height: 100%;
+  border-radius: 12px 12px 0 0;
+  background: #f2f2f2;
+  pointer-events: auto;
+  scroll-snap-align: var(--align, start);
+}
+
+/* 開いた直後だけ、最初の位置のほかには止まらないようにする */
+@keyframes pick-initial {
+  from, to { --align: none; }
+}
+.sheet-stop.is-initial {
+  --align: start;
+}
+
+/* without:ios:start */
+/* iPhone の Safari 向け: 中身に横のスクロールを 1px 作る(WebKit のバグ 183870 の回避) */
+@supports (-webkit-touch-callout: none) {
+  .sheet-panel {
+    overflow-x: scroll;
+    overscroll-behavior-x: none;
+    scrollbar-width: none;
+    touch-action: pan-y pinch-zoom;
+  }
+  .sheet-panel::after {
+    content: "";
+    display: block;
+    position: relative;
+    left: 100%;
+    width: 1px;
+    height: 1px;
+  }
+}
+/* without:ios:end */
+</style>
+<!-- show -->
+</head>
+<body>
+<button popovertarget="menu" id="open">シートを開く</button>
+<button id="behind" type="button">後ろのボタン</button>
+<p>シートを開いたまま、後ろのページもスクロールできます。</p>
+
+<div class="sheet" id="menu" popover role="dialog" aria-labelledby="menu-title" tabindex="0">
+  <div class="sheet-space">
+    <div class="sheet-stop" style="--at: 25%"></div>
+    <div class="sheet-stop is-initial" style="--at: 50%"></div>
+    <div class="sheet-stop" style="--at: 75%"></div>
+  </div>
+  <div class="sheet-panel">
+    <h2 id="menu-title">メニュー</h2>
+    <!-- body -->
+  </div>
+</div>
+</body>
+</html>

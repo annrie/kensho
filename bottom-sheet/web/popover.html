@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pure-web-bottom-sheet を Popover API と使う</title>
+<style>
+body { margin: 0; min-height: 200vh; padding: 1rem; font: 1rem/1.8 system-ui, sans-serif; color: #1f2937; background: #fff; }
+button { font: inherit; padding: .5rem 1rem; border: 2px solid #1f2937; border-radius: .5rem; background: #fff; color: inherit; }
+
+bottom-sheet {
+  top: auto;
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+bottom-sheet[popover]:not(:popover-open) {
+  display: none;
+}
+</style>
+</head>
+<body>
+<button popovertarget="menu" id="open">シートを開く</button>
+<button id="behind" type="button">後ろのボタン</button>
+
+<bottom-sheet id="menu" popover swipe-to-dismiss role="dialog" aria-labelledby="menu-title" tabindex="0">
+  <template shadowrootmode="open"><!-- template:sheet --></template>
+  <div slot="snap" style="--snap: 75%"></div>
+  <div slot="snap" style="--snap: 50%" class="initial"></div>
+  <div slot="snap" style="--snap: 25%"></div>
+  <h2 slot="header" id="menu-title">メニュー</h2>
+  <!-- body -->
+</bottom-sheet>
+
+<!-- js:start -->
+<script type="module">
+import { BottomSheet } from '/pure-web-bottom-sheet.js'
+customElements.define('bottom-sheet', BottomSheet)
+
+// 一番下まで下げたら閉じる
+document.getElementById('menu').addEventListener('snap-position-change', (event) => {
+  if (event.detail.sheetState === 'collapsed' && event.target.checkVisibility()) event.target.hidePopover()
+})
+</script>
+<!-- js:end -->
+</body>
+</html>
